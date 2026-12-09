@@ -68,4 +68,4 @@ Local verification completed on 6 November 2026. The live email configuration an
 - [x] Recompose the course area with eight selectable logos, a central active logo, and visible 45 Days and 3 Months panels.
 - [x] Animate logo and description changes with the existing GSAP bundle, keeping reduced-motion behavior.
 - [x] Check desktop and mobile browser views, course interactions, media playback, and the application popup.
-- [ ] Publish the verified update.
+- [x] Publish the verified update to GitHub and the existing Vercel production URL.

@@ -68,5 +68,6 @@ Local testing used Chrome. Public deployment and real email delivery require a p
 - Moved the eight course logos above a shared comparison panel. The active logo appears between the 45 Days and 3 Months descriptions; GSAP animates the logo and both descriptions on course changes.
 - `npm test`: 3 tests passed, including the new homepage structure and video response checks. JavaScript syntax and `git diff --check` passed.
 - Playwright at 1440 × 900 and 390 × 844: inspected hero, course selector and comparison panel screenshots. No horizontal overflow at 390 px. Selecting Java updated the logo, both descriptions and the two application links. Advanced Apply now opened the dialog with Java and Advanced selected. The MP4 loaded and played; reduced-motion emulation paused it and left the descriptions visible. Browser console reported zero errors.
+- Playwright at 768 × 1024: inspected the hero and three-column course panel; no horizontal overflow. The production URL returned the new headline, playable MP4 and all eight course choices after the Vercel deployment reported READY.
 - A genuine filmed internship clip can replace the motion placeholder at `public/assets/internship-highlights.mp4` when supplied.
 
