@@ -46,7 +46,7 @@ const publicHeader = `<nav class="nav__links nav__desktop" aria-label="Main">${n
 <details class="mobile-nav"><summary aria-label="Menu">${menu}${close}</summary><nav class="nav__links" aria-label="Mobile">${navLinks}<a href="/apply">Apply now ${arrow}</a></nav></details>
 ${cta('/apply', 'Apply now')}`;
 
-function hero(photo) {
+function hero() {
   return `<section class="hero hero--film" aria-labelledby="hero-title">
     <div class="wrap hero__stage">
       <div class="hero__frame">
@@ -56,7 +56,7 @@ function hero(photo) {
           <div class="btn-row">${cta('#internship', 'Apply for an internship')}${cta('#courses', 'Compare courses', { secondary: true })}</div>
         </div>
         <figure class="hero__visual" data-slot="hero">
-          <video src="/assets/internship-highlights.mp4" poster="${photo?.hasImage ? media(photo) : '/assets/internship-highlights.webp'}" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="Dealatecorp internship training highlights"></video>
+          <video src="/assets/internship-highlights.mp4" poster="/assets/internship-highlights.webp" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="College students collaborating in a classroom"></video>
         </figure>
       </div>
     </div>
@@ -70,7 +70,7 @@ export function home(data, selectedId, origin, requestId) {
     canonical: origin ? `${origin}/` : '',
     motion: true,
     header: publicHeader,
-    body: `<main id="main">${hero(data.hero[0])}${about()}${catalogue(data.courses, selectedId)}${collegesSection(data.colleges)}${testimonialsSection(data.testimonials)}${certificatesSection(data.certificates)}</main>${footer(data.courses.length)}${internshipChat(data.courses)}${contactDialog()}${data.courses.length ? applicationDialog(data.courses, requestId) : ''}`,
+    body: `<main id="main">${hero()}${about()}${catalogue(data.courses, selectedId)}${collegesSection(data.colleges)}${testimonialsSection(data.testimonials)}${certificatesSection(data.certificates)}</main>${footer(data.courses.length)}${internshipChat(data.courses)}${contactDialog()}${data.courses.length ? applicationDialog(data.courses, requestId) : ''}`,
   });
 }
 

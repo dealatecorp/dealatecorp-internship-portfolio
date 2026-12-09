@@ -69,3 +69,12 @@ Local verification completed on 6 November 2026. The live email configuration an
 - [x] Animate logo and description changes with the existing GSAP bundle, keeping reduced-motion behavior.
 - [x] Check desktop and mobile browser views, course interactions, media playback, and the application popup.
 - [x] Publish the verified update to GitHub and the existing Vercel production URL.
+
+## Stock video, photo sections, certificates and navigation
+
+- [x] Replace the photo-derived hero placeholder with a licensed stock video and matching poster.
+- [x] Add visible photo backgrounds to About and College Collaborations while preserving text and logo contrast.
+- [x] Redesign both certificate samples with the official Dealatecorp logo and editable source files.
+- [x] Apply Awesome Design’s IBM navigation reference in the required brand palette.
+- [x] Run application tests and browser checks at desktop and mobile widths.
+- [ ] Publish the verified update.

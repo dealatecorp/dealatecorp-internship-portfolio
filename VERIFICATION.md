@@ -1,5 +1,13 @@
 # Dealatecorp implementation and verification
 
+## Stock footage, photo sections and certificate refresh — 9 December 2026
+
+- Replaced the previous photo-derived hero video with an eight-second, silent 1280 × 720 edit of [Yan Krukau’s Pexels college classroom clip](https://www.pexels.com/video/college-students-having-a-discussion-8196807/), under the [Pexels free-use license](https://www.pexels.com/license/). The matching poster is from the same clip.
+- About uses the existing licensed coding-team photograph. College Collaborations uses the supplied Bhishma classroom photograph behind a Royal Blue overlay and white logo panels.
+- Redesigned two sample certificates with the official logo. Their editable SVG sources and exported PNGs are in `public/assets/`.
+- Applied the Awesome Design IBM reference’s white top navigation, fine dividers, square controls and active rule while retaining Dealatecorp’s palette. The mobile menu has numbered links.
+- `npm test`: 3 tests passed. JavaScript syntax and `git diff --check` passed. Playwright screenshots at 1440 × 900 and 390 × 844 showed legible section content and logos. The mobile menu closed after navigation, there was no 390-pixel horizontal overflow, certificate preview opened and closed with Escape, and reduced motion paused the stock video. The browser console showed zero errors.
+
 ## Navigation, course benefits and HR contact
 
 - Taste’s service layout guided the equal gutters, three ruled benefit cells and the photographic footer. The CTA uses a solid white panel to preserve contrast. Design.md applies the existing IBM-inspired surface and rule roles with the Dealatecorp palette. The footer uses the project’s previously licensed training photo in two sizes. [Unsplash license](https://unsplash.com/license)
