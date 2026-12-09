@@ -62,3 +62,11 @@ The public page uses the six requested groups in order. The hero and company int
 
 Local testing used Chrome. Public deployment and real email delivery require a production origin, admin password and Resend credentials. The delivery path was tested with a simulated provider.
 
+# Approved hero and course redesign — 9 December 2026
+
+- Enlarged the Dealatecorp masthead mark to 44 px and added a muted 7-second MP4 in the hero. The MP4 is a subtle motion placeholder made from the supplied Bhishma classroom photograph, with a matching poster.
+- Moved the eight course logos above a shared comparison panel. The active logo appears between the 45 Days and 3 Months descriptions; GSAP animates the logo and both descriptions on course changes.
+- `npm test`: 3 tests passed, including the new homepage structure and video response checks. JavaScript syntax and `git diff --check` passed.
+- Playwright at 1440 × 900 and 390 × 844: inspected hero, course selector and comparison panel screenshots. No horizontal overflow at 390 px. Selecting Java updated the logo, both descriptions and the two application links. Advanced Apply now opened the dialog with Java and Advanced selected. The MP4 loaded and played; reduced-motion emulation paused it and left the descriptions visible. Browser console reported zero errors.
+- A genuine filmed internship clip can replace the motion placeholder at `public/assets/internship-highlights.mp4` when supplied.
+

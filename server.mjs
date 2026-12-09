@@ -17,7 +17,7 @@ const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?
 const hash = value => createHash('sha256').update(value).digest();
 const get = (form, name) => typeof form.get(name) === 'string' ? form.get(name).trim() : '';
 const httpError = (status, message) => Object.assign(new Error(message), { status });
-const staticTypes = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp', woff2: 'font/woff2' };
+const staticTypes = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp', woff2: 'font/woff2', mp4: 'video/mp4' };
 const jsonType = 'application/json; charset=utf-8';
 const acceptsJson = req => req.headers.accept === 'application/json';
 
@@ -319,7 +319,7 @@ export function createApp({
       return respond(200, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${esc(requestOrigin)}/</loc></url><url><loc>${esc(requestOrigin)}/privacy</loc></url></urlset>`, 'application/xml; charset=utf-8');
     }
 
-    if (isRead && (path === '/assets/gsap.min.js' || /^\/(?:style|tokens|base)\.css$|^\/site\.js$|^\/assets\/[a-z0-9-]+\.(?:jpg|png|svg|webp|woff2|css)$/.test(path))) {
+    if (isRead && (path === '/assets/gsap.min.js' || /^\/(?:style|tokens|base)\.css$|^\/site\.js$|^\/assets\/[a-z0-9-]+\.(?:jpg|png|svg|webp|woff2|css|mp4)$/.test(path))) {
       try {
         const file = await readFile(resolve(root, 'public', path.slice(1)));
         return respond(200, file, staticTypes[path.split('.').at(-1)], { 'Cache-Control': 'public, no-cache' });

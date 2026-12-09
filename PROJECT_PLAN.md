@@ -61,3 +61,11 @@ Local verification completed on 6 November 2026. The live email configuration an
 - [x] Update the public internship text from “cohort” to “collaboration.”
 - [x] Create distinct course and internship certificate samples with the Dealatecorp mark.
 - [x] Check the live gallery and testimonial section in a browser.
+
+## Approved hero and course redesign
+
+- [x] Enlarge the Dealatecorp masthead mark and pair internship copy with a muted classroom video and poster.
+- [x] Recompose the course area with eight selectable logos, a central active logo, and visible 45 Days and 3 Months panels.
+- [x] Animate logo and description changes with the existing GSAP bundle, keeping reduced-motion behavior.
+- [x] Check desktop and mobile browser views, course interactions, media playback, and the application popup.
+- [ ] Publish the verified update.

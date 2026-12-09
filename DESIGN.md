@@ -13,7 +13,7 @@ Dealatecorp’s course site and admin share one palette and set of controls. [IB
 | `--color-rule` | 22% Mineral Grey mixed into Pure White | Grid and row separators. |
 | `--color-rule-2` | 55% Mineral Grey mixed into Pure White | Form boundaries and stronger rules. |
 
-The hero and footer photos use grayscale. Course and student photos reveal their original colour on hover or keyboard focus. On touch devices the selected course and the student portraits show in colour. The official logos retain their original colours.
+The hero plays a muted training video over a classroom poster. Course marks reveal their original colour on hover or keyboard focus, while the selected course stays in colour. Student photos reveal colour on hover. Official college logos retain their original colours.
 
 ## Type and space
 
@@ -26,7 +26,8 @@ The hero and footer photos use grayscale. Course and student photos reveal their
 
 - Primary controls use royal blue fill and white text. Secondary controls use an outline. Both use a 12-pixel radius and a circular fill that starts where the pointer enters or the user presses.
 - The sticky navigation draws an underline on desktop hover and keyboard focus. It marks the current section and opens a full-height link list on mobile.
-- The course benefits use three white cells with thin rules and Royal Blue labels. They stack on narrow screens. Course photos form a grid beside a shared comparison panel. Hover or focus previews both tracks. Selecting a card commits the course and brings the panel into view on mobile.
+- The course benefits use three white cells with thin rules and Royal Blue labels. They stack on narrow screens. Eight compact course marks sit above a shared comparison panel. The selected logo sits between the 45 Days and 3 Months descriptions. Hover or focus previews both tracks. Selecting a card commits the course and brings the panel into view on mobile.
+- The masthead uses a 44-pixel Dealatecorp mark. The hero pairs plain internship copy with a 7-second muted classroom video made from supplied photography; its poster remains visible when playback is unavailable.
 - The hero's primary action scrolls to the footer’s photographic application area. A solid white panel keeps the CTA legible at every crop. The links and company information sit in a Mineral Grey band below.
 - The bottom-right avatar opens a local internship guide. Suggested questions and typed questions use the same course, duration and application information.
 - Apply now opens a labelled native dialog, preselects a course and duration when provided, and shows validation and the receipt inline. Fields have visible labels and focus rings.
@@ -35,7 +36,7 @@ The hero and footer photos use grayscale. Course and student photos reveal their
 
 ## Motion
 
-GSAP uses short eased transforms and opacity changes for the mobile menu, course descriptions and student profiles. Native scrolling powers the section links and profile rail. Reduced motion shows content without decorative movement, and standard links remain available with scripting off.
+GSAP uses short eased transforms and opacity changes for the mobile menu, selected course logo and paired descriptions, and student profiles. Native scrolling powers the section links and profile rail. Reduced motion pauses the hero video and shows course content without decorative movement. Standard links remain available with scripting off.
 
 ## Exports
 

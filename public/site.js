@@ -2,6 +2,16 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const animation = window.gsap;
 const modified = event => event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
 
+const heroVideo = document.querySelector('.hero__visual video');
+if (heroVideo) {
+  const syncVideo = () => {
+    if (reducedMotion.matches) heroVideo.pause();
+    else heroVideo.play().catch(() => {});
+  };
+  syncVideo();
+  reducedMotion.addEventListener('change', syncVideo);
+}
+
 const mobileNav = document.querySelector('.mobile-nav');
 if (mobileNav) {
   mobileNav.addEventListener('click', event => {
@@ -71,6 +81,7 @@ if (comparison) {
     [template.dataset.courseDetail, template.content]));
   const panel = comparison.querySelector('.course-details');
   const heading = panel.querySelector('[data-course-name]');
+  const stage = panel.querySelector('[data-course-logo]');
   const tracks = [...panel.querySelectorAll('.track')].map(track => ({
     description: track.querySelector('[data-description]'),
     duration: track.querySelector('h4').textContent,
@@ -86,6 +97,8 @@ if (comparison) {
     const detail = details.get(id);
     const name = detail.querySelector('[data-name]').textContent;
     heading.textContent = name;
+    stage.src = choice.dataset.logo;
+    stage.alt = `${name} course artwork`;
     for (const track of tracks) {
       const key = track.description.dataset.description;
       track.description.textContent = detail.querySelector(`[data-${key}]`).textContent;
@@ -94,9 +107,11 @@ if (comparison) {
     }
     for (const link of choices) link.toggleAttribute('data-previewed', link === choice);
     if (animation && !reducedMotion.matches) {
-      animation.fromTo([heading, ...tracks.map(track => track.description)],
-        { y: 10, opacity: .25 },
-        { y: 0, opacity: 1, duration: .45, ease: 'power3.out', stagger: .035, overwrite: true, clearProps: 'transform,opacity' });
+      animation.timeline({ defaults: { ease: 'power3.out', overwrite: true } })
+        .fromTo(stage, { scale: .88, opacity: .35 }, { scale: 1, opacity: 1, duration: .65, clearProps: 'transform,opacity' })
+        .fromTo([tracks[0].description, tracks[1].description], { x: index => index ? 22 : -22, opacity: .35 },
+          { x: 0, opacity: 1, duration: .6, stagger: .07, clearProps: 'transform,opacity' }, .05)
+        .fromTo(heading, { y: 12, opacity: .35 }, { y: 0, opacity: 1, duration: .5, clearProps: 'transform,opacity' }, .1);
     }
   }
 

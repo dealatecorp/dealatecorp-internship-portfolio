@@ -10,7 +10,7 @@ const menu = icon('M3 6h18M3 12h18M3 18h18');
 const close = icon('m5 5 14 14M19 5 5 19');
 const hrEmail = 'hr@dealatecorp.in';
 const emailHR = `<a href="mailto:${hrEmail}" data-email-hr>Email HR</a>`;
-const wordmark = (lazy = false) => `<a class="wordmark" href="/"><img src="/assets/dealatecorp.png" width="30" height="30" alt=""${lazy ? ' loading="lazy"' : ''}><span>Dealatecorp</span></a>`;
+const wordmark = (lazy = false) => `<a class="wordmark" href="/"><img src="/assets/dealatecorp.png" width="44" height="44" alt=""${lazy ? ' loading="lazy"' : ''}><span>Dealatecorp</span></a>`;
 const links = [['about', 'About'], ['courses', 'Courses'], ['colleges', 'Colleges'], ['testimonials', 'Testimonials'], ['certificates', 'Certificates']];
 const navLinks = links.map(([id, label]) => `<a href="/#${id}">${label}</a>`).join('');
 const cta = (href, label, options = {}) => `<a class="btn btn--${options.secondary ? 'secondary' : 'primary'}" href="${href}"${options.label ? ` aria-label="${esc(options.label)}"` : ''}>${label}${arrow}</a>`;
@@ -50,17 +50,14 @@ function hero(photo) {
   return `<section class="hero hero--film" aria-labelledby="hero-title">
     <div class="wrap hero__stage">
       <div class="hero__frame">
-        <figure class="hero__visual" data-slot="hero">
-          <picture>
-            ${photo?.hasImage ? '' : '<source media="(max-width: 600px)" srcset="/assets/internship-hero-mobile.webp" width="600" height="630">'}
-            <img src="${photo?.hasImage ? media(photo) : '/assets/internship-hero.webp'}" width="1440" height="960" data-source="${photo?.hasImage ? 'client' : 'library'}" data-subject="project learning" alt="${esc(photo?.name || 'A group working together around a table with laptops')}" fetchpriority="high">
-          </picture>
-        </figure>
         <div class="hero__text">
-          <h1 id="hero-title">Tech internships for students</h1>
-          <p class="hero__lead">Build practical skills in programming, AI, cloud computing and Salesforce in a 45‑day or 3‑month internship.</p>
+          <h1 id="hero-title">Technology internships that move you forward</h1>
+          <p class="hero__lead">Practical technology internships for students, with real projects, expert guidance and industry-relevant experience.</p>
           <div class="btn-row">${cta('#internship', 'Apply for an internship')}${cta('#courses', 'Compare courses', { secondary: true })}</div>
         </div>
+        <figure class="hero__visual" data-slot="hero">
+          <video src="/assets/internship-highlights.mp4" poster="${photo?.hasImage ? media(photo) : '/assets/internship-highlights.webp'}" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="Dealatecorp internship training highlights"></video>
+        </figure>
       </div>
     </div>
   </section>`;
@@ -115,7 +112,7 @@ function catalogue(courses, selectedId) {
     ${active ? `<div class="course-compare" id="course-options" data-compare>
       <ul class="course-gallery" aria-label="Course catalogue">${courses.map((course, index) => {
         const mark = { python: 'Py', java: 'Java', 'full-stack-python': 'Py / Web', 'full-stack-java': 'Java / Web', 'agentic-ai': 'AI →', 'generative-ai': 'AI', cloud: '☁', salesforce: 'Salesforce' }[course.id] || course.name;
-        return `<li><a href="/?course=${course.id}#course-details" class="course-choice" data-course="${course.id}" aria-controls="course-details"${course.id === active.id ? ' aria-current="true"' : ''}>
+        return `<li><a href="/?course=${course.id}#course-details" class="course-choice" data-course="${course.id}" data-logo="/assets/${courseLogos[course.id]}" aria-controls="course-details"${course.id === active.id ? ' aria-current="true"' : ''}>
           <span class="course-image${courseLogos[course.id] ? ' course-image--logo' : ' course-image--mark'}" aria-hidden="true">${courseLogos[course.id] ? `<img src="/assets/${courseLogos[course.id]}" alt="" width="320" height="180" loading="lazy">` : `<span>${esc(mark)}</span>`}</span>
           <span class="course-caption"><span class="course-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><span data-course-label>${esc(course.name)}</span>${arrow}</span>
         </a></li>`;
@@ -126,7 +123,7 @@ function catalogue(courses, selectedId) {
           <div class="track__title"><h4 id="track-${key}">${track.duration}</h4><span>${track.label}</span></div>
           <p class="track__description" data-description="${key}">${esc(active[key])}</p>
           ${cta(applyURL(active.id, key), 'Apply now', { secondary: key === 'normal', label: `Apply now for ${active.name}, ${track.duration}` })}
-        </article>`).join('')}
+        </article>${key === 'normal' ? `<div class="course-stage"><img src="/assets/${courseLogos[active.id]}" alt="${esc(active.name)} course artwork" width="420" height="300" data-course-logo></div>` : ''}`).join('')}
       </div>
       ${courses.map(course => `<template data-course-detail="${course.id}"><span data-name>${esc(course.name)}</span><span data-normal>${esc(course.normal)}</span><span data-advanced>${esc(course.advanced)}</span></template>`).join('')}
     </div><p class="visually-hidden" id="course-status" role="status"></p>` : '<p>Course applications are closed while the next catalogue is being prepared.</p>'}

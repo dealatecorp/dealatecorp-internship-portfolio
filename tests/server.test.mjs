@@ -51,6 +51,14 @@ test('application validation, idempotency, durable outbox, and protected admin',
     const home = await get('/');
     assert.equal(home.status, 200);
     const homepage = await home.text();
+    assert.match(homepage, /Technology internships that move you forward/);
+    assert.match(homepage, /<video[^>]+internship-highlights\.mp4/);
+    assert.match(homepage, /class="course-stage"/);
+    assert.match(homepage, /data-course-logo/);
+    const heroVideo = await get('/assets/internship-highlights.mp4');
+    assert.equal(heroVideo.status, 200);
+    assert.equal(heroVideo.headers.get('content-type'), 'video/mp4');
+    assert.ok((await heroVideo.arrayBuffer()).byteLength > 100_000);
     assert.match(homepage, /dealatecorp-certificate-course\.png/);
     assert.match(homepage, /dealatecorp-certificate-internship\.png/);
     assert.doesNotMatch(homepage, /GMRIT internship cohort/);
