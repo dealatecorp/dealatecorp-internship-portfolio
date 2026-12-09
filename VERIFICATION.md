@@ -7,6 +7,7 @@
 - Redesigned two sample certificates with the official logo. Their editable SVG sources and exported PNGs are in `public/assets/`.
 - Applied the Awesome Design IBM reference’s white top navigation, fine dividers, square controls and active rule while retaining Dealatecorp’s palette. The mobile menu has numbered links.
 - `npm test`: 3 tests passed. JavaScript syntax and `git diff --check` passed. Playwright screenshots at 1440 × 900 and 390 × 844 showed legible section content and logos. The mobile menu closed after navigation, there was no 390-pixel horizontal overflow, certificate preview opened and closed with Escape, and reduced motion paused the stock video. The browser console showed zero errors.
+- Production deployment was READY at [dealatecorp-course.vercel.app](https://dealatecorp-course.vercel.app/). The live browser showed the stock footage playing, the About and College Collaborations backgrounds, loaded college logos, and both new certificate thumbnails.
 
 ## Navigation, course benefits and HR contact
 

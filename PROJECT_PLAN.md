@@ -77,4 +77,4 @@ Local verification completed on 6 November 2026. The live email configuration an
 - [x] Redesign both certificate samples with the official Dealatecorp logo and editable source files.
 - [x] Apply Awesome Design’s IBM navigation reference in the required brand palette.
 - [x] Run application tests and browser checks at desktop and mobile widths.
-- [ ] Publish the verified update.
+- [x] Publish the verified update.
